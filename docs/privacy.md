@@ -29,7 +29,7 @@ Import reads a selected JSON file, validates it, and asks for confirmation befor
 
 The app code has no account system, analytics integration, advertising integration, cloud synchronization, or application backend. Electron loads bundled app assets locally. The PWA service worker requests same-origin app assets to load/update the app shell; it does not send practice content. A public host may process connection or server-log data under its own policies; review and disclose the selected host before release.
 
-The app is free. An optional Ko-fi support link may be shown; following it leaves the app and any support payment is processed by Ko-fi under its own privacy policy. The app itself sends Ko-fi no data.
+The app is free. An optional Ko-fi support link is shown on the About page; following it leaves the app and any support payment is processed by Ko-fi under its own privacy policy. The app itself sends Ko-fi no data.
 
 ## User Control
 

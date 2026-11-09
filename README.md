@@ -1,6 +1,8 @@
 # Guitar Practice Companion
 
-A local-first guitar practice app for organizing routines, timing sessions, and reviewing practice history. It is a practice companion, not a learn-to-play course or guitar-teaching app. This is an MVP in active development, not a supported commercial release.
+A local-first guitar practice app for organizing routines, timing sessions, and reviewing practice history. It is a practice companion, not a learn-to-play course or guitar-teaching app. This is a beta in active development, shared for testing and feedback rather than a supported commercial release.
+
+**[Download the current beta from GitHub Releases](https://github.com/RobertJooste/guitar-practice-assistant/releases).** Keep a separate backup of important practice data; app data is stored locally on each device.
 
 ## Current features
 
@@ -28,7 +30,7 @@ A local-first guitar practice app for organizing routines, timing sessions, and 
 - Node.js and npm versions compatible with the dependencies in `package.json`
 - A current browser for local use
 
-The project has no-installer Electron package targets for macOS, Windows, and x64 Linux, plus an offline-capable PWA for Linux browsers. These are engineering builds, not production-ready or verified release packages. The PWA requires an initial online visit over HTTPS (or localhost during development); its production build precaches the app shell for later offline launches. Electron loads the bundled app locally. Purchase verification, signing/notarization, production hosting, and an update/distribution service are not implemented. Local browser/PWA and Electron data live in separate app profiles; use backup/restore to move data between them.
+The beta release includes no-installer Electron packages for macOS (Apple Silicon, Intel, and universal), Windows x64, and Linux x64. These are beta builds, not fully verified production releases. macOS packages are unsigned and not notarized, so macOS may show security warnings. The PWA is buildable but is not hosted by this repository; it requires an initial online visit over HTTPS (or localhost during development) and precaches the app shell for later offline launches. Electron loads the bundled app locally. Purchase verification, production PWA hosting, and an update/distribution service are not implemented. Local browser/PWA and Electron data live in separate app profiles; use backup/restore to move data between them.
 
 ## Run locally
 
@@ -48,7 +50,7 @@ npm run build
 npm run preview
 ```
 
-`npm run preview` serves the production build locally after `npm run build`. To smoke-test PWA caching, open the preview over localhost while online, reload once to activate its service worker, stop the preview server, then reload again. For prototype delivery builds, use `npm run desktop` to launch the Electron app, `npm run package:mac:arm64` for Apple Silicon, `npm run package:mac:x64` for Intel, or `npm run package:mac:universal` (also `npm run package:mac`) for a build supporting both Mac architectures. `npm run package:win` creates a Windows x64 portable executable. `npm run package:linux` creates an x64 Linux AppImage; verify it on the target Linux machine before relying on it. Packaging artifacts are written to `release/`. These are unsigned engineering builds, not production-ready release packages. The app has been smoke-tested opening on macOS, Windows, and Linux.
+`npm run preview` serves the production build locally after `npm run build`. To smoke-test PWA caching, open the preview over localhost while online, reload once to activate its service worker, stop the preview server, then reload again. For local package builds, use `npm run desktop` to launch the Electron app, `npm run package:mac:arm64` for Apple Silicon, `npm run package:mac:x64` for Intel, or `npm run package:mac:universal` (also `npm run package:mac`) for a build supporting both Mac architectures. `npm run package:win` creates a Windows x64 portable executable. `npm run package:linux` creates an x64 Linux AppImage; verify it on the target Linux machine before relying on it. Packaging artifacts are written to `release/`. These are unsigned beta builds, not production-ready packages. The app has been smoke-tested opening on macOS, Windows, and Linux.
 
 ## Data and limitations
 
@@ -56,8 +58,8 @@ npm run preview
 - Export a JSON backup from the Backup screen to preserve or move data. It includes practice-time targets, dashboard layout, instrument/tuning preferences, and optional exercise/routine ratings. Import replaces the current app data; export the current data first if you may need it. Version 1 and versionless legacy backups are supported; missing instrument preferences default to six-string guitar in standard tuning; unsupported versions and invalid records are rejected.
 - If saved browser data has an invalid shape, the app falls back to safe defaults and offers a download of the original values for recovery. Keep downloaded recovery files private; they may contain practice notes or tab text.
 - The production PWA build includes the supplied guitar artwork as resized app icons, a manifest, and a service worker that caches the app shell and updates automatically. It registers only in secure browser contexts; use HTTPS in production. Installability, browser-specific update behavior, and offline operation still need testing across the supported browser/device matrix. Firefox may support offline browser use without offering a native desktop PWA installation flow.
-- Electron uses a separate per-user local profile and security-restricted renderer. Its prototype packages use the supplied artwork in native macOS and Windows icon formats, but are not code-signed or notarized. The PWA's hosted origin and Electron's local app origin do not share localStorage; transfer data with a JSON backup.
-- The app is free with the full feature set; an optional Ko-fi support link is planned. There is no purchase, activation, or account system.
+- Electron uses a separate per-user local profile and security-restricted renderer. Its beta packages use the supplied artwork in native macOS and Windows icon formats, but are not code-signed or notarized. The PWA's hosted origin and Electron's local app origin do not share localStorage; transfer data with a JSON backup.
+- The app is free with the full feature set; optional Ko-fi support is available and does not unlock features. There is no purchase, activation, or account system.
 - Session timing is timestamp-based. Paused time is excluded; skipping and rewinding change routine position without adding practice time. A routine can pause after each item until the player continues. Timer recovery has been verified; background and device-sleep behavior can vary by platform.
 - The metronome uses the browser's Web Audio API and does not require network access. Tempo is temporary app memory; audio and tempo have been verified across the app packages.
 - This MVP has automated unit and app-level tests, but not a full browser end-to-end suite.
@@ -68,7 +70,7 @@ The app is free to use, with all features included and no account required. If i
 
 ## Automated desktop releases
 
-GitHub Actions builds unsigned macOS ZIPs for Apple Silicon (arm64), Intel (x64), and universal Macs, plus Windows (x64 portable) and Linux (x64 AppImage) packages. It attaches them to a GitHub Release when a version tag is pushed; the release page shows each download's file size. See [the release guide](docs/releasing.md) for the versioning and publishing steps. Builds do not currently include code signing or macOS notarization.
+GitHub Actions builds unsigned macOS ZIPs for Apple Silicon (arm64), Intel (x64), and universal Macs, plus Windows (x64 portable) and Linux (x64 AppImage) packages. It attaches them to a GitHub Release when a version tag is pushed; the release page shows each download's file size. See [the release guide](docs/releasing.md) for versioning and publishing steps, or [download the current beta](https://github.com/RobertJooste/guitar-practice-assistant/releases).
 
 ## Project documentation
 
