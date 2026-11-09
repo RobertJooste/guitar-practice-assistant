@@ -3240,7 +3240,7 @@ function App() {
         <p>
           Something not working, or have an idea? Open an issue on{' '}
           <a
-            href="https://github.com/RobertJooste/guitar-practice/issues"
+            href="https://github.com/RobertJooste/guitar-practice-assistant/issues"
             target="_blank"
             rel="noreferrer"
           >
