@@ -1,5 +1,7 @@
 # Guitar Practice Companion
 
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20me-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/robertjooste)
+
 A local-first guitar practice app for organizing routines, timing sessions, and reviewing practice history. It is a practice companion, not a learn-to-play course or guitar-teaching app. This is an MVP in active development, not a supported commercial release.
 
 ## Current features
