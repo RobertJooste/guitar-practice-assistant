@@ -180,11 +180,11 @@ describe('practice session workflows', () => {
     clickButton('about')
 
     const aboutPanel = container.querySelector('.about-panel')
-    expect(aboutPanel?.textContent).toContain('Version 0.1.0 (beta)')
+    expect(aboutPanel?.textContent).toContain(`Version ${__APP_VERSION__} (beta)`)
     expect(aboutPanel?.closest('.panel')?.textContent).toContain('local-first')
 
     const githubLink = aboutPanel?.querySelector<HTMLAnchorElement>(
-      'a[href="https://github.com/RobertJooste/guitar-practice/issues"]',
+      'a[href="https://github.com/RobertJooste/guitar-practice-assistant/issues"]',
     )
     expect(githubLink?.target).toBe('_blank')
     expect(githubLink?.rel).toContain('noreferrer')

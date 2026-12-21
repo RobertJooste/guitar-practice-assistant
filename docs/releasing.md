@@ -4,8 +4,8 @@ Pushing a version tag runs GitHub Actions to check the project, build desktop pa
 
 ## Before tagging
 
-1. Update the `Unreleased` section in [CHANGELOG.md](../CHANGELOG.md) with the changes and any data or backup compatibility notes.
-2. Set the release version in `package.json` and `package-lock.json`. Use semantic versioning; for example, `0.1.1` for a beta patch or `0.2.0` for a beta feature release.
+1. Update [CHANGELOG.md](../CHANGELOG.md) with the changes and any data or backup compatibility notes.
+2. Set the release version in `package.json` and `package-lock.json`. Use semantic versioning; for example, `0.1.3` for a beta patch or `0.2.0` for a beta feature release.
 3. Move the changelog entries into a dated version section.
 4. Run the checks locally:
 
@@ -20,11 +20,11 @@ Pushing a version tag runs GitHub Actions to check the project, build desktop pa
 
 ## Publish
 
-From the project directory, create and push a matching tag. Replace `0.1.1` with the version in `package.json`:
+From the project directory, create and push a matching tag. Replace `0.1.3` with the version in `package.json`:
 
 ```sh
-git tag -a v0.1.1 -m "0.1.1"
-git push origin v0.1.1
+git tag -a v0.1.3 -m "0.1.3"
+git push origin v0.1.3
 ```
 
 The workflow rejects a tag that does not match `package.json`. It runs lint, tests, and the build, then creates three macOS ZIP options: Apple Silicon (arm64), Intel (x64), and universal (both architectures). It also creates a Windows x64 portable package and Linux x64 AppImage. Only the installer files are uploaded as artifacts, excluding intermediate packaging directories and metadata. Packaging is configured not to publish directly; after all package jobs pass, the workflow checks out the repository and creates a GitHub Release with generated notes and attaches the packages. The release page lists each file's size alongside its download link so users can compare the options.
