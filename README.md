@@ -1,8 +1,14 @@
 # Guitar Practice Companion
 
+
 A local-first guitar practice app for organizing routines, timing sessions, and reviewing practice history. It is a practice companion, not a learn-to-play course or guitar-teaching app. This is a beta in active development, shared for testing and feedback rather than a supported commercial release.
 
 **[Download the current beta from GitHub Releases](https://github.com/RobertJooste/guitar-practice-assistant/releases).** Keep a separate backup of important practice data; app data is stored locally on each device.
+=======
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20me-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/robertjooste)
+
+A local-first guitar practice app for organizing routines, timing sessions, and reviewing practice history. It is a practice companion, not a learn-to-play course or guitar-teaching app. This is an MVP in active development, not a supported commercial release.
+
 
 ## Current features
 
